@@ -1,0 +1,43 @@
+#main{
+ padding: 30px 0px;
+}
+#main header {
+    display:flex ;
+    align-items: center;
+    justify-content: space-between;
+}
+#main header h1.left{
+    width: 90px;
+}
+#main header ul{
+    display: flex;
+    align-items: center;
+    list-style: none;
+}
+#main header ul li {
+    margin-right: 35px;
+}
+#main header ul li :last-child{
+    margin-right: 0;
+}
+#main header ul li.botton{
+    background: black;
+    font-weight: 300px;
+    color: white;
+}
+.spotlight h1{
+    font-size: 100px;
+    padding-left: 60;
+}
+.left input{
+    background: white;
+    font-style: 300px;
+}
+.spotlight .right ul {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-right: 35px;
+    list-style: none;
+    
+}

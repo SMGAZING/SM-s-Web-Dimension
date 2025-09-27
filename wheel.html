@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spinning Wheel</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f0f0;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+            margin: 0;
+        }
+
+        .wheel-container {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .wheel {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            overflow: hidden;
+            position: relative;
+            transition: transform 4s ease-out; /* Slower and smoother transition */
+            border: 8px solid #333;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .segment {
+            position: absolute;
+            width: 50%;
+            height: 50%;
+            transform-origin: 100% 100%;
+            background-color: var(--segment-color);
+            border: 1px solid #ddd;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 2em;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+            box-sizing: border-box; /* Include padding and border in element's total width and height */
+        }
+
+        /* Segment specific rotations and colors */
+        .segment:nth-child(1) { transform: rotate(0deg) skewY(-54deg); background-color: #FF6347; } /* Tomato */
+        .segment:nth-child(2) { transform: rotate(36deg) skewY(-54deg); background-color: #4682B4; } /* SteelBlue */
+        .segment:nth-child(3) { transform: rotate(72deg) skewY(-54deg); background-color: #32CD32; } /* LimeGreen */
+        .segment:nth-child(4) { transform: rotate(108deg) skewY(-54deg); background-color: #FFD700; } /* Gold */
+        .segment:nth-child(5) { transform: rotate(144deg) skewY(-54deg); background-color: #DA70D6; } /* Orchid */
+        .segment:nth-child(6) { transform: rotate(180deg) skewY(-54deg); background-color: #1E90FF; } /* DodgerBlue */
+        .segment:nth-child(7) { transform: rotate(216deg) skewY(-54deg); background-color: #FFA07A; } /* LightSalmon */
+        .segment:nth-child(8) { transform: rotate(252deg) skewY(-54deg); background-color: #8A2BE2; } /* BlueViolet */
+        .segment:nth-child(9) { transform: rotate(288deg) skewY(-54deg); background-color: #20B2AA; } /* LightSeaGreen */
+        .segment:nth-child(10) { transform: rotate(324deg) skewY(-54deg); background-color: #FF4500; } /* OrangeRed */
+
+        .segment span {
+            transform: skewY(54deg) rotate(18deg); /* Counter-skew and rotate text */
+        }
+
+        .pointer {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 20px solid transparent;
+            border-right: 20px solid transparent;
+            border-top: 40px solid #333;
+            top: -20px; /* Position above the wheel */
+            z-index: 10;
+        }
+
+        .spin-button {
+            margin-top: 30px;
+            padding: 15px 30px;
+            font-size: 1.5em;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .spin-button:hover {
+            background-color: #0056b3;
+        }
+
+        .spin-button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <div class="wheel-container">
+        <div class="pointer"></div>
+        <div class="wheel" id="wheel">
+            </div>
+    </div>
+    <button class="spin-button" id="spinButton">Spin the Wheel!</button>
+
+    <script>
+        const numbers = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50];
+        const wheel = document.getElementById('wheel');
+        const spinButton = document.getElementById('spinButton');
+        const numSegments = numbers.length;
+        const degreesPerSegment = 360 / numSegments;
+
+        // Dynamically create segments
+        numbers.forEach((number, index) => {
+            const segment = document.createElement('div');
+            segment.classList.add('segment');
+            // Calculate rotation for each segment
+            const rotation = index * degreesPerSegment;
+            // The skew and rotate are applied in CSS, here we set the base rotation for positioning
+            segment.style.setProperty('--segment-color', `hsl(${index * (360 / numSegments)}, 70%, 50%)`);
+            segment.style.transform = `rotate(${rotation}deg) skewY(-${90 - degreesPerSegment / 2}deg)`;
+
+            const span = document.createElement('span');
+            span.textContent = number;
+            span.style.transform = `skewY(${90 - degreesPerSegment / 2}deg) rotate(${degreesPerSegment / 2}deg)`; // Counter-skew and rotate text
+            segment.appendChild(span);
+            wheel.appendChild(segment);
+        });
+
+        let spinning = false;
+
+        spinButton.addEventListener('click', () => {
+            if (spinning) return;
+
+            spinning = true;
+            spinButton.disabled = true;
+
+            // Generate a random number of spins (e.g., 5 to 10 full rotations)
+            const randomSpins = Math.floor(Math.random() * 6) + 5;
+            // Generate a random degree within a segment for a more random stop
+            const randomDegreeOffset = Math.random() * degreesPerSegment;
+            // Calculate the target rotation. We want the pointer to align with the middle of a winning segment.
+            // A segment is 36 degrees wide. The pointer is at 0 degrees (top).
+            // To land on segment 'i', the wheel needs to rotate such that the middle of segment 'i' aligns with the pointer.
+            // The middle of segment 'i' is at `i * degreesPerSegment + degreesPerSegment / 2`.
+            // We want the wheel to spin counter-clockwise, so we subtract this from 360.
+            // We also need to add full rotations to make it look like it's spinning multiple times.
+
+            // Pick a random winning segment index
+            const winningSegmentIndex = Math.floor(Math.random() * numSegments);
+            const winningNumber = numbers[winningSegmentIndex];
+
+            // Calculate the degree where the winning segment's center should align with the pointer
+            // The pointer is at the top (0 degrees).
+            // A segment's value is at `index * degreesPerSegment`.
+            // To make the center of segment `winningSegmentIndex` land at the pointer,
+            // we need to rotate the wheel by `360 - (winningSegmentIndex * degreesPerSegment + degreesPerSegment / 2)`.
+            // Add full rotations for visual effect.
+            const totalRotation = (360 * randomSpins) + (360 - (winningSegmentIndex * degreesPerSegment + degreesPerSegment / 2));
+
+            wheel.style.transition = 'transform 4s ease-out';
+            wheel.style.transform = `rotate(${totalRotation}deg)`;
+
+            wheel.addEventListener('transitionend', () => {
+                spinning = false;
+                spinButton.disabled = false;
+                // Reset transition for next spin
+                wheel.style.transition = 'none';
+
+                // Calculate the final rotation after the transition (mod 360)
+                const finalRotation = totalRotation % 360;
+
+                // Determine the winning segment based on the final rotation
+                // The pointer is at the top (0 degrees). We need to see which segment is under it.
+                // The segments are ordered from 0 to 9, corresponding to 5 to 50.
+                // If the wheel landed at `X` degrees, we need to find which segment `X` falls into.
+                // Since the wheel spins clockwise visually (but mathematically counter-clockwise when applying positive degrees),
+                // we calculate the segment based on the remaining angle.
+                let degreesRotated = finalRotation;
+                if (degreesRotated < 0) {
+                    degreesRotated += 360; // Ensure positive angle
+                }
+
+                // The pointer is at 0 degrees. The segments start from 0 to 36, 36 to 72, etc.
+                // To find the winning segment, we need to consider the wheel's final orientation.
+                // The segments are laid out such that segment 0 is from 0 to 36 degrees, segment 1 from 36 to 72, etc.
+                // When the wheel stops, the pointer is at 0 degrees.
+                // The `winningSegmentIndex` was calculated directly, so we can use that for the alert.
+                // The visual alignment logic is handled by the `totalRotation` calculation.
+
+                // After the spin, ensure the wheel is at the correct "visual" position
+                // We're already setting `transform` with `totalRotation`.
+                // To prevent jumping when transition is set to 'none', we calculate the
+                // equivalent rotation within 0-360 degrees and apply that.
+                const currentRotation = totalRotation % 360;
+                wheel.style.transform = `rotate(${currentRotation}deg)`;
+
+
+                setTimeout(() => {
+                    alert(`Congratulations! You landed on: ${winningNumber}`);
+                }, 50); // Small delay to ensure transition completes visually
+            }, { once: true }); // Ensure the event listener is removed after it fires
+        });
+    </script>
+</body>
+</html>

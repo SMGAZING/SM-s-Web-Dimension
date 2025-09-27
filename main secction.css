@@ -1,0 +1,18 @@
+body{
+    background-color: pink;
+}
+h1{
+    padding: 50px;
+}
+ul{
+    list-style: none;
+    display: flex;
+    padding: 100px;
+    margin: 100px;
+}
+#a{
+    border-radius: 100px;
+}
+#a h1{
+    display: inline;
+}

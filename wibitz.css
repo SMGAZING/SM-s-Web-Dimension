@@ -1,0 +1,167 @@
+#home{
+    padding: 25px 0px;
+}
+#home header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+#home header h1.left{
+    width: 90px;
+}
+#home header h1.left a{
+    width: 100%;
+    display: block;
+}
+#home header h1.left img{
+    width: 90px;
+    display: block;
+}
+#home header ul{
+    display: flex;
+    align-items: center;
+    list-style: none;
+}
+#home header ul li{
+    margin-right: 35px; 
+}
+#home header ul li:last-child{
+    margin-right: 0px; 
+}
+#home header ul li a{
+   font-style: 15px;
+}
+#home header nav.middle ul li a:hover{
+    border-bottom: 1px solid 1#6064 ;
+    padding-bottom: 2px;
+}
+#home header ul li.botton{
+    background: orangered;
+    color: orange;
+    padding: 10px 20px;
+    border-radius: 4px;
+    display: inline-block;
+    font-weight: bold;
+    font-style: 14px;
+}
+#home .spotlight-a span.left h1{
+    font-size: 100px;
+}
+#home .spotlight-a  {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+#home .spotlight-a2 ul{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
+}
+#home .spotlight-b{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+#home .spotlight-b div.text h1{
+    font-size   : 80px;
+}
+#home .spotlight-b div.text ul li.botton{
+    background-color: blue;
+    color:white;
+    padding: 10px 20px;
+    border-radius: 4PX;
+    display: inline-block;
+    font-weight: bold;
+    font-style: 14px;
+}
+
+#home .spotlight-a ul li{
+     background-color: blue;
+    color:white;
+    padding: 10px 20px;
+    border-radius: 4PX;
+    display: inline-block;
+    font-weight: bold;
+    font-style: 14px;
+
+}
+#home .spotlight-c .right h1{
+     font-size   : 80px;
+}
+#home .spotlight-c{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+#home .spotlight-c ul li{
+     background-color: blue;
+    color:white;
+    padding: 10px 20px;
+    border-radius: 4PX;
+    display: inline-block;
+    font-weight: bold;
+    font-style: 14px;
+}
+#home .spotlight-d .right h1{
+     font-size   : 80px;
+}
+#home .spotlight-d{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+#home .spotlight-d ul li{
+     background-color: blue;
+    color:white;
+    padding: 10px 20px;
+    border-radius: 4PX;
+    display: inline-block;
+    font-weight: bold;
+    font-style: 14px;
+}
+#home .spotlight-e h1{
+     font-size   : 80px;
+}
+#home .spotlight-e2{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+#home .spotlight-f {
+    display:flex;
+    align-items: center;
+    justify-content: space-between;
+}
+#home .spotlight-f .go {
+    display:block;
+}
+#home .spotlight-g h1{
+    font-size:80px;
+}
+#home .spotlight-g ul{
+    list-style: none;
+    padding: 100px;
+    margin: 100px;
+    display: flex;
+    justify-content: space-between 800;
+    flex-wrap: wrap;
+}
+#home .spotlight-g ul li{
+    margin-bottom: 100px;
+    width: 32%;
+
+}
+#home .spotlight-g ul li img{
+    display: block;
+    width: 100%;
+}
+#home .spotlight-g  ul li.car{
+     background-color: blue;
+    color:white;
+    padding: 10px 20px;
+    border-radius: 4PX;
+    display: inline-block;
+    font-weight: bold;
+    font-style: 14px;
+}
